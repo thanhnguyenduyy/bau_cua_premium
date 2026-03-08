@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bầu Cua Premium</title>
+    <meta name="description"
+        content="Trải nghiệm game Bầu Cua Tôm Cá với đồ họa cao cấp, âm thanh sống động và lối chơi hấp dẫn ngay trên trình duyệt của bạn.">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header Section -->
+        <header class="game-header">
+            <h1 class="logo" aria-label="Bầu Cua Premium">BẦU CUA <span>PREMIUM</span></h1>
+            <div class="header-right">
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <span class="label">SỐ DƯ:</span>
+                        <span id="balance" class="value" aria-live="polite">1000</span>
+                        <span class="unit">$</span>
+                    </div>
+                </div>
+                <button id="btn-guide" class="guide-toggle" aria-label="Hướng dẫn cách chơi"
+                    title="Hướng dẫn chơi">❓</button>
+                <button id="btn-sound" class="sound-toggle" aria-label="Bật/tắt âm thanh"
+                    title="Bật/tắt âm thanh">🔊</button>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="game-container">
+            <!-- Results Section (Plate and Dice) -->
+            <section class="results-area" aria-label="Khu vực xóc đĩa">
+                <div class="plate-wrapper">
+                    <div id="plate" class="plate">
+                        <div id="dice-container" class="dice-container">
+                            <div class="dice" id="dice-1" aria-label="Xúc xắc 1">?</div>
+                            <div class="dice" id="dice-2" aria-label="Xúc xắc 2">?</div>
+                            <div class="dice" id="dice-3" aria-label="Xúc xắc 3">?</div>
+                        </div>
+                    </div>
+                    <div id="lid" class="lid" aria-hidden="true"></div>
+                </div>
+                <div class="controls">
+                    <button id="btn-roll" class="primary-btn" aria-label="Xóc đĩa">XÓC ĐĨA</button>
+                    <button id="btn-open" class="secondary-btn" disabled aria-label="Mở bát">MỞ BÁT</button>
+                </div>
+            </section>
+
+            <!-- Betting Table Section -->
+            <section class="betting-area" aria-label="Khu vực đặt cược">
+                <!-- Status Message Area for Mobile Response -->
+                <div id="game-status" class="game-status">Sẵn sàng!</div>
+
+                <div class="betting-grid" role="group" aria-label="Bảng cược">
+                    <div class="bet-item" data-id="gourd" role="button" aria-label="Đặt cược Bầu" tabindex="0">
+                        <div class="symbol">🏺</div>
+                        <div class="label">BẦU</div>
+                        <div class="bet-value" id="bet-gourd">0</div>
+                    </div>
+                    <div class="bet-item" data-id="crab" role="button" aria-label="Đặt cược Cua" tabindex="0">
+                        <div class="symbol">🦀</div>
+                        <div class="label">CUA</div>
+                        <div class="bet-value" id="bet-crab">0</div>
+                    </div>
+                    <div class="bet-item" data-id="fish" role="button" aria-label="Đặt cược Cá" tabindex="0">
+                        <div class="symbol">🐟</div>
+                        <div class="label">CÁ</div>
+                        <div class="bet-value" id="bet-fish">0</div>
+                    </div>
+                    <div class="bet-item" data-id="chicken" role="button" aria-label="Đặt cược Gà" tabindex="0">
+                        <div class="symbol">🐔</div>
+                        <div class="label">GÀ</div>
+                        <div class="bet-value" id="bet-chicken">0</div>
+                    </div>
+                    <div class="bet-item" data-id="shrimp" role="button" aria-label="Đặt cược Tôm" tabindex="0">
+                        <div class="symbol">🦐</div>
+                        <div class="label">TÔM</div>
+                        <div class="bet-value" id="bet-shrimp">0</div>
+                    </div>
+                    <div class="bet-item" data-id="deer" role="button" aria-label="Đặt cược Nai" tabindex="0">
+                        <div class="symbol">🦌</div>
+                        <div class="label">NAI</div>
+                        <div class="bet-value" id="bet-deer">0</div>
+                    </div>
+                </div>
+
+                <!-- Chips/Denominations Selector -->
+                <div class="chips-selector" role="group" aria-label="Chọn mệnh giá chip">
+                    <div class="chip active" data-value="10" role="button" aria-label="Chip 10$" tabindex="0">10</div>
+                    <div class="chip" data-value="50" role="button" aria-label="Chip 50$" tabindex="0">50</div>
+                    <div class="chip" data-value="100" role="button" aria-label="Chip 100$" tabindex="0">100</div>
+                    <div class="chip" data-value="500" role="button" aria-label="Chip 500$" tabindex="0">500</div>
+                </div>
+
+                <div class="bet-controls">
+                    <button id="btn-rebet" class="secondary-btn" title="Cược lại ván trước"
+                        aria-label="Cược lại ván trước">🔁 CƯỢC LẠI</button>
+                    <button id="btn-double" class="primary-btn" title="Gấp đôi cược"
+                        aria-label="Gấp đôi cược hiện tại">X2</button>
+                    <button id="btn-clear-bets" class="danger-btn" aria-label="Xóa tất cả cược">XÓA CƯỢC</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Message Container -->
+        <div id="toast-msg" class="toast-msg" role="alert"></div>
+
+        <!-- History Toast/Log -->
+        <div id="history-log" class="history-log" aria-label="Lịch sử các ván chơi">
+            <div class="history-title">LỊCH SỬ</div>
+            <div id="history-items"></div>
+        </div>
+
+        <!-- Feedback Overlay -->
+        <div id="game-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+            <div class="overlay-content" id="overlay-content">
+                <h2 id="result-text">THẮNG!</h2>
+                <div id="result-details">+500$</div>
+                <div class="overlay-buttons">
+                    <button id="btn-close-overlay" class="primary-btn" aria-label="Tiếp tục chơi">TIẾP TỤC</button>
+                    <button id="btn-reset" class="danger-btn hidden" aria-label="Chơi lại từ đầu">🔄 CHƠI LẠI</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruction Modal -->
+        <div id="guide-modal" class="overlay hidden" role="dialog" aria-modal="true">
+            <div class="overlay-content guide-content">
+                <h2 class="guide-title">HƯỚNG DẪN CHƠI</h2>
+                <div class="guide-body">
+                    <div class="guide-section">
+                        <h3>1. Đặt cược</h3>
+                        <p>Chọn mệnh giá chip và nhấn vào các linh vật (Bầu, Cua, Cá, Gà, Tôm, Nai) để đặt cược.</p>
+                    </div>
+                    <div class="guide-section">
+                        <h3>2. Xóc đĩa</h3>
+                        <p>Nhấn nút <strong>XÓC ĐĨA</strong> để bắt đầu ván chơi. Sau khi xóc xong, nhấn <strong>MỞ
+                                BÁT</strong> để xem kết quả.</p>
+                    </div>
+                    <div class="guide-section">
+                        <h3>3. Trúng thưởng</h3>
+                        <p>Mỗi khi linh vật bạn đặt cược xuất hiện, bạn sẽ nhận được số tiền cược cộng với tiền thưởng
+                            tương ứng số lần xuất hiện (x1, x2, x3).</p>
+                    </div>
+                </div>
+                <button id="btn-close-guide" class="primary-btn">ĐÃ HIỂU</button>
+            </div>
+        </div>
+    </div> <!-- End #app -->
+
+    <script src="main.js"></script>
+</body>
+
+</html>
